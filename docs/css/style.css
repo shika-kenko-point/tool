@@ -1,0 +1,95 @@
+/* 70歳代の方に合わせる：本文22px以上（とても小さい画面だけ20px）、大きなボタン、白地に黒、明るさの差7:1以上。
+   1画面に収めて、スクロールしないで使えるようにする。--k は、画面に合わせて js/ui.js の fit が決める倍率。 */
+:root { --ink: #000; --blue: #0b4a8f; --orange: #ffa336; --line: #555; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 600 22px/1.45 "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif; overflow-wrap: anywhere; line-break: strict; }
+.screen { --k: 1; --t: max(20px, min(calc(26px * var(--k)), max(22px, calc(22px * var(--k))))); --gap: calc(10px * var(--k)); max-width: 560px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: var(--gap) 16px calc(8px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: var(--gap); font-size: var(--t); }
+h1, p, ol, ul { margin: 0; }
+
+/* 文の折り方：決めたかたまり（.w）の間だけで折る。1行に入らない長い名前だけは、中で折れる */
+.ln { display: block; } .w { display: inline-block; max-width: 100%; }
+.one .ln { width: max-content; white-space: nowrap; } .one .w { max-width: none; }
+
+/* 画面の形 */
+.top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .top h1 { flex: 1 1 150px; min-width: 0; }
+.mid, .pages { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: space-evenly; gap: var(--gap); min-width: 0; }
+.mid > .pages { align-self: stretch; } .acts { display: flex; flex-direction: column; gap: var(--gap); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; border-top: 2px solid #999; padding-top: 8px; }
+.bar > * { flex: 1 1 auto; width: auto; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: max(52px, calc(60px * var(--k))); padding: 4px; border: 3px solid #444; border-radius: 14px; color: #111; background: #fff; font-size: var(--t); font-weight: 800; line-height: 1.25; text-decoration: none; }
+.bar .main { border-color: var(--blue); background: var(--blue); color: #fff; }
+.items { flex: 1 1 0px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; } .items > * { flex: none; }
+.turn { display: flex; align-items: center; gap: 8px; } .turn button { flex: 1 1 0; min-width: 0; min-height: max(52px, calc(62px * var(--k))); padding: 4px; font-size: max(var(--t), calc(26px * var(--k))); } .turn p { flex: none; min-width: 3.2em; text-align: center; font-weight: 800; }
+
+/* 文字とボタン */
+h1 { font-size: max(var(--t), calc(30px * var(--k))); line-height: 1.3; font-weight: 800; }
+.lead, .big { font-size: max(var(--t), calc(28px * var(--k))); line-height: 1.36; font-weight: 800; }
+button { display: block; width: 100%; min-height: max(56px, calc(76px * var(--k))); margin: 0; padding: 6px 12px; border-radius: 14px; border: 3px solid var(--blue); background: #fff; color: var(--blue); font: inherit; font-size: max(var(--t), calc(28px * var(--k))); font-weight: 800; line-height: 1.25; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+button.main { background: var(--blue); color: #fff; }
+button:active { transform: translateY(2px); }
+button:focus-visible, a:focus-visible { outline: 5px solid #e06a00; outline-offset: -2px; }
+button:disabled { background: #eee; color: #444; border-color: #999; }
+button.back { width: auto; flex: none; border-color: #444; color: #111; min-height: max(52px, calc(60px * var(--k))); font-size: max(var(--t), calc(26px * var(--k))); }
+.tel { display: block; padding: 8px; border: 3px solid #333; border-radius: 14px; text-align: center; text-decoration: none; color: inherit; } .tel > span { display: block; } .tel b { display: block; font-size: calc(36px * var(--k)); line-height: 1.3; }
+.notice { border: 4px solid #8a4b00; background: #fff6e5; border-radius: 12px; padding: 8px 12px; font-weight: 800; font-size: max(var(--t), calc(24px * var(--k))); }
+.who { font-size: max(var(--t), calc(26px * var(--k))); text-align: center; }
+.points { text-align: center; font-weight: 800; line-height: 1.1; } .points b { display: inline-block; font-size: calc(112px * var(--k)); letter-spacing: -2px; } .points span { display: inline-block; font-size: calc(30px * var(--k)); margin-left: 8px; }
+.rec { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; border-bottom: 2px solid #999; padding: 4px 0 8px; line-height: 1.35; } .rec > p { flex: 1 1 170px; min-width: 0; } .rec > .wide { flex: 1 1 100%; } .rec > b { font-size: max(var(--t), calc(32px * var(--k))); line-height: 1.1; white-space: nowrap; }
+.prize { display: flex; align-items: center; gap: 10px; text-align: left; color: #111; min-height: 0; padding: 6px 10px; line-height: 1.3; font-size: var(--t); border-radius: 14px; } div.prize { border: 3px dashed #777; }
+.prize > div { flex: 1 1 0; min-width: 0; } .prize strong { display: block; font-size: max(var(--t), calc(28px * var(--k))); font-weight: 800; } .prize small, .prize em { display: block; font-size: var(--t); font-style: normal; } .prize em { font-size: max(var(--t), calc(25px * var(--k))); } .prize em.can { color: var(--blue); font-weight: 800; }
+.photo { display: block; flex: 1 1 0px; width: 100%; min-height: calc(84px * var(--k)); max-height: 240px; object-fit: contain; border-radius: 8px; } .prize .photo { flex: none; width: calc(88px * var(--k)); height: calc(88px * var(--k)); }
+.receipt { text-align: center; border: 5px solid var(--blue); border-radius: 16px; padding: 4px; line-height: 1.3; } .receipt b { display: block; font-size: calc(50px * var(--k)); line-height: 1.2; }
+.now { font-weight: 800; } .after { margin-top: 16px; }
+.ask { font-size: max(var(--t), calc(26px * var(--k))); font-weight: 800; line-height: 1.35; text-align: center; }
+.art { display: block; flex: 1 1 0px; width: 100%; min-height: calc(120px * var(--k)); max-height: 220px; } .art.back { flex: none; height: calc(62px * var(--k)); min-height: 0; }
+.pin { display: flex; justify-content: center; gap: 10px; }
+.pin span { width: calc(60px * var(--k)); height: calc(62px * var(--k)); border: 4px solid #333; border-radius: 10px; font-size: calc(42px * var(--k)); font-weight: 800; text-align: center; line-height: calc(54px * var(--k)); } .pin span.on { border-color: var(--blue); background: #eaf2fc; }
+/* 数字ボタンの場所は、4つ入れたあとのボタンと同じ大きさにして、上のものが動かないようにする */
+.keys { flex: 1 1 0px; min-height: calc(62px * 4 * var(--k) + 18px); max-height: calc(80px * 4 + 18px); display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 6px; } .keys button { min-height: 0; font-size: max(var(--t), calc(38px * var(--k))); padding: 0; line-height: 1; } .keys button.word { font-size: max(var(--t), calc(28px * var(--k))); }
+.keys.full { grid-template-columns: 1fr; grid-auto-rows: max(56px, calc(80px * var(--k))); gap: 14px; align-content: start; } .keys.full button { font-size: max(var(--t), calc(30px * var(--k))); }
+.bad { color: #8f0014; font-weight: 800; }
+.steps { padding-left: 1.4em; } .steps li { margin: calc(6px * var(--k)) 0; font-size: max(var(--t), calc(24px * var(--k))); }
+
+/* 世話人の読み取り */
+.role { margin: calc(-1 * var(--gap)) -16px 0; padding: 6px 16px; text-align: center; font-size: max(var(--t), calc(30px * var(--k))); font-weight: 800; line-height: 1.25; background: var(--blue); color: #fff; } .role small { display: block; font-size: var(--t); font-weight: 700; }
+.role.S { background: var(--orange); color: #111; border-bottom: 8px double #111; }
+.scanning { flex: 1 0 auto; display: flex; flex-direction: column; gap: var(--gap); }
+.cam { position: relative; flex: 1 1 0px; min-height: calc(190px * var(--k)); background: #111; border-radius: 12px; overflow: hidden; }
+.cam video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cam::after { content: ""; position: absolute; left: 50%; top: 50%; height: 84%; max-width: 84%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 5px solid #fff; border-radius: 14px; box-shadow: 0 0 0 2px #111; }
+#live { display: flex; flex-direction: column; justify-content: space-evenly; gap: calc(6px * var(--k)); } #next:empty, #undo:empty { display: none; }
+.result { display: flex; flex-wrap: wrap; align-items: center; gap: calc(8px * var(--k)) 12px; border: 4px solid #777; border-radius: 14px; padding: calc(10px * var(--k)) 12px; }
+.result .mark { font-size: calc(60px * var(--k)); font-weight: 800; line-height: 1; flex: none; } .result div { flex: 1; min-width: 0; } .result b { display: block; font-size: calc(34px * var(--k)); line-height: 1.2; } .result p { font-size: max(var(--t), calc(26px * var(--k))); font-weight: 800; line-height: 1.3; }
+.result .todo { flex: 1 1 100%; min-width: 0; border-top: 3px solid #777; padding-top: calc(6px * var(--k)); }
+.result.ok { background: #e4f5e6; border-color: #0b5a1e; }
+.result.done { background: #e8f0fb; border-color: var(--blue); } .result.done .mark { color: #fff; background: var(--blue); border-radius: 16px; padding: 10px; font-size: calc(48px * var(--k)); }
+.result.warn { background: #fff3c4; border-color: #6b4700; } .result.warn .mark { color: #5c3d00; }
+.result.ng { background: #ffe3e3; border-color: #8f0014; } .result.ng .mark { color: #8f0014; }
+/* ◯は字だと線が細いので、太い輪で描く */
+.result.ok .mark { width: calc(80px * var(--k)); height: calc(80px * var(--k)); border: calc(14px * var(--k)) solid #0b5a1e; border-radius: 50%; }
+/* 止まっている間は、カメラを見えなくして、結果を大きく出す */
+.paused .cam { position: absolute; width: 2px; height: 2px; min-height: 0; opacity: 0; pointer-events: none; } .paused #hint { display: none; } .paused #live { flex: 1 0 auto; } .paused .result b { font-size: calc(46px * var(--k)); } .paused .result b.word { font-size: calc(38px * var(--k)); }
+.tip { text-align: center; }
+.count { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 20px; text-align: center; font-size: max(var(--t), calc(26px * var(--k))); font-weight: 800; line-height: 1.2; } .count b { font-size: calc(42px * var(--k)); line-height: 1; margin: 0 6px; } .count .ln { flex: none; max-width: 100%; } .count.wait, #hint { display: block; }
+.row { display: flex; gap: 8px; } .row > * { flex: 1 1 0; min-width: 0; } .row button { padding: 4px 6px; }
+
+/* カメラが使えないときの直し方（番号つきの手順。番号のない行は、手順の間の説明） */
+.step { display: flex; align-items: flex-start; gap: 10px; border-bottom: 2px solid #bbb; padding-bottom: calc(6px * var(--k)); }
+.step .num { flex: none; display: grid; place-items: center; width: max(34px, calc(40px * var(--k))); height: max(34px, calc(40px * var(--k))); border-radius: 50%; background: var(--blue); color: #fff; font-size: var(--t); line-height: 1; }
+.step.plain .num { background: none; }
+.step p { flex: 1 1 0; min-width: 0; font-size: max(var(--t), calc(24px * var(--k))); font-weight: 800; line-height: 1.35; } .step.plain p { font-weight: 700; }
+.reason { font-size: max(var(--t), calc(26px * var(--k))); font-weight: 800; line-height: 1.35; }
+.dev { font-size: var(--t); font-weight: 800; color: var(--blue); }
+button.look { flex: none; min-height: max(52px, calc(62px * var(--k))); font-size: max(var(--t), calc(26px * var(--k))); }
+/* 画面で見る：手順1つと、そのスマホの画面の図（図の中の字は、スマホの字で） */
+.shots { flex: 1 0 auto; display: flex; flex-direction: column; gap: var(--gap); min-width: 0; } .shots .now { flex: 1 0 auto; display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+svg.shot { display: block; flex: 1 1 0px; width: 100%; min-height: calc(150px * var(--k)); max-height: 440px; font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic UI", sans-serif; }
+
+/* 「わからない」で開く案内 */
+.helping { overflow: hidden; } .help { position: fixed; inset: 0; z-index: 10; overflow: auto; background: #fff; }
+.ask-item { text-align: left; min-height: max(52px, calc(68px * var(--k))); }
+/* 質問をめくり終わった後の、電話だけのページ（まん中に置く） */
+.items > .call-only { margin: auto 0; }
+.answer { padding-left: 1.5em; font-size: max(var(--t), calc(28px * var(--k))); font-weight: 700; line-height: 1.4; } .answer li { margin: calc(12px * var(--k)) 0; }
+@media (prefers-reduced-motion: reduce) { button:active { transform: none; } }
